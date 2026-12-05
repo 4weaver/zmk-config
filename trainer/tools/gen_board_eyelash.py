@@ -104,7 +104,7 @@ def legend_of(unit: list[str]):
         if "(" in args[0]:
             return None, None
         return KP_LEGEND.get(args[0]), None
-    if kind in ("u_lt", "lt"):
+    if kind in ("u_lt", "u_lt_hr", "lt"):
         if len(args) >= 2:
             hold = args[0] if args[0].startswith("U_") else None
             tap = KP_LEGEND.get(args[-1])

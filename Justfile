@@ -1,6 +1,16 @@
 keyboard := "eyelash_sofle"
 config := "keymap-config.yaml"
 
+# ── YAML keymap generation ────────────────────────────────────────
+
+gen:
+    cd tools/zmk-yaml && deno run -A gen.ts keymaps/eyelash_sofle.yaml out/eyelash_sofle.keymap
+    cd tools/zmk-yaml && deno run -A gen.ts keymaps/lily58.yaml out/lily58.keymap
+
+sync: gen
+    cp tools/zmk-yaml/out/eyelash_sofle.keymap config/eyelash_sofle.keymap
+    cp tools/zmk-yaml/out/lily58.keymap config/lily58.keymap
+
 # ── Keymap visualization ──────────────────────────────────────────
 
 parse:

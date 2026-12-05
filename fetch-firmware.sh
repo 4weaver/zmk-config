@@ -1,19 +1,28 @@
 #!/bin/bash
 set -e
 
-REPO="inogai/zmk-config"
+REPO="4weaver/zmk-config"
 ARTIFACTS_DIR="./artifacts"
 FIRMWARE_DIR="./firmware"
 
-echo "Fetching latest workflow run..."
-RUN_ID=$(gh run list --repo "$REPO" --workflow=build.yml --status=success --limit=1 --json databaseId --jq '.[0].databaseId')
+# Optional: BRANCH=12-tmux-s ./fetch-firmware.sh to fetch a specific branch's
+# latest successful build instead of the repo-wide latest.
+BRANCH_ARGS=()
+if [ -n "${BRANCH:-}" ]; then
+    BRANCH_ARGS=(--branch "$BRANCH")
+fi
+
+echo "Fetching latest successful workflow run${BRANCH:+ on $BRANCH}..."
+read -r RUN_ID RUN_BRANCH RUN_SHA <<<"$(gh run list --repo "$REPO" --workflow=build.yml --status=success --limit=1 "${BRANCH_ARGS[@]}" \
+    --json databaseId,headBranch,headSha \
+    --jq '.[0] | "\(.databaseId) \(.headBranch) \(.headSha)"')" || true
 
 if [ -z "$RUN_ID" ]; then
     echo "No successful workflow runs found"
     exit 1
 fi
 
-echo "Latest successful run: $RUN_ID"
+echo "Latest successful run: $RUN_ID ($RUN_BRANCH @ ${RUN_SHA:0:7})"
 
 rm -rf "$ARTIFACTS_DIR"
 mkdir -p "$ARTIFACTS_DIR"

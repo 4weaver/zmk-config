@@ -256,27 +256,25 @@ parse_config:
     LG(C): $$mdi:content-copy$$
     LG(X): $$mdi:content-cut$$
 
-    # Alt combos (AeroSpace WM layer - LA = Left Alt)
-    LA(LBKT): ⌥[
-    LA(RBKT): ⌥]
-    LA(N0): ⌥0
-    LA(N1): ⌥1
-    LA(N2): ⌥2
-    LA(N3): ⌥3
-    LA(N4): ⌥4
-    LA(N5): ⌥5
-    LA(N6): ⌥6
-    LA(N7): ⌥7
-    LA(N8): ⌥8
-    LA(N9): ⌥9
-    LA(MINUS): ⌥-
-    LA(EQUAL): ⌥=
-    LA(SEMI): ⌥;
-    LA(GRAVE): ⌥`
-    LA(BSLH): ⌥\\
-    LA(DOT): ⌥.
-    LA(ESC): ⌥⎋
-    LA(H): ⌥H
-    LA(J): ⌥J
-    LA(K): ⌥K
-    LA(L): ⌥L
+    # Ctrl+Alt combos (Paneru WM layer)
+    LC(LA(N0)): ⌃⌥0
+    LC(LA(N1)): ⌃⌥1
+    LC(LA(N2)): ⌃⌥2
+    LC(LA(N3)): ⌃⌥3
+    LC(LA(N4)): ⌃⌥4
+    LC(LA(N5)): ⌃⌥5
+    LC(LA(N6)): ⌃⌥6
+    LC(LA(N7)): ⌃⌥7
+    LC(LA(N8)): ⌃⌥8
+    LC(LA(N9)): ⌃⌥9
+    LC(LA(Y)): ⌃⌥Y
+    LC(LA(U)): ⌃⌥U
+    LC(LA(I)): ⌃⌥I
+    LC(LA(H)): ⌃⌥H
+    LC(LA(J)): ⌃⌥J
+    LC(LA(K)): ⌃⌥K
+    LC(LA(L)): ⌃⌥L
+    LC(LA(SEMI)): ⌃⌥;
+    LC(LA(B)): ⌃⌥B
+    LC(LA(M)): ⌃⌥M
+    LC(LA(DOT)): ⌃⌥.

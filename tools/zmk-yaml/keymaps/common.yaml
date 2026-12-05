@@ -11,19 +11,6 @@ aliases:
       U_CPY: LC(C)
       U_CUT: LC(X)
       U_UND: LC(Z)
-  - title: "Mouse key aliases"
-    defs:
-      U_BTN1: mkp(MB1)
-      U_BTN2: mkp(MB2)
-      U_BTN3: mkp(MB3)
-      U_MS_D: mmv(MOVE_DOWN)
-      U_MS_L: mmv(MOVE_LEFT)
-      U_MS_R: mmv(MOVE_RIGHT)
-      U_MS_U: mmv(MOVE_UP)
-      U_WH_D: msc(SCRL_DOWN)
-      U_WH_L: msc(SCRL_LEFT)
-      U_WH_R: msc(SCRL_RIGHT)
-      U_WH_U: msc(SCRL_UP)
 
 macros:
   u_macro_u_bt_sel_0:
@@ -117,10 +104,19 @@ hold_taps:
   lt:
     node: u_lt
     blank_before: true
-    comments: ["Hold = momentary layer, tap = key."]
+    comments: ["Hold = momentary layer, tap = key (thumbs)."]
     tapping_term_ms: 250
     require_prior_idle_ms: 120
     flavor: tap-preferred
+    hold: mo
+    tap: kp
+  lt_hr:
+    node: u_lt_hr
+    blank_before: true
+    comments: ["Home-row layer-tap (WM on S/L). Balanced like u_mt for instant chord response."]
+    tapping_term_ms: 250
+    require_prior_idle_ms: 120
+    flavor: balanced
     hold: mo
     tap: kp
 
@@ -180,38 +176,11 @@ mod_morphs:
     mods: [LALT, RALT]
 
 tap_dances:
-  u_to_U_BASE:
-    blank_before: true
-    comments: ["Double-tap guards: require a second tap to lock a layer."]
-    tapping_term_ms: 200
-    bindings: [none, to(BASE)]
   u_to_U_TAP:
+    blank_before: true
+    comments: ["Double-tap guard to enter the Tap layer."]
     tapping_term_ms: 200
     bindings: [none, to(TAP)]
-  u_to_U_BUTTON:
-    tapping_term_ms: 200
-    bindings: [none, to(BUTTON)]
-  u_to_U_NAV:
-    tapping_term_ms: 200
-    bindings: [none, to(NAV)]
-  u_to_U_MOUSE:
-    tapping_term_ms: 200
-    bindings: [none, to(MOUSE)]
-  u_to_U_MEDIA:
-    tapping_term_ms: 200
-    bindings: [none, to(MEDIA)]
-  u_to_U_NUM:
-    tapping_term_ms: 200
-    bindings: [none, to(NUM)]
-  u_to_U_SYM:
-    tapping_term_ms: 200
-    bindings: [none, to(SYM)]
-  u_to_U_FUN:
-    tapping_term_ms: 200
-    bindings: [none, to(FUN)]
-  u_to_U_WM:
-    tapping_term_ms: 200
-    bindings: [none, to(WM)]
   u_esc_to_base:
     blank_before: true
     comments: ["Esc tap, double-tap leaves the Tap layer."]

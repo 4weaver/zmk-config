@@ -1,8 +1,8 @@
 /*
  * Silakka54 (built as the upstream ZMK lily58 shield) — QWERTY, GASC
- * home-row mods. Mirrors config/eyelash_sofle.keymap: same layers 0–11 at
- * the same indices (including TMUX_S), same behaviors and macros, same
- * bindings wherever the key exists on this board.
+ * home-row mods (S/L hold WM). Mirrors config/eyelash_sofle.keymap: same
+ * layers 0–8 at the same indices (including TMUX_S), same behaviors and
+ * macros, same bindings wherever the key exists on this board.
  *
  * lily58 matrix, 58 positions per layer:
  *   Rows 0–2: 6 left + 6 right = 12
@@ -12,31 +12,18 @@
  * each side are not fitted, so those 4 slots are &none on every layer.
  *
  * Thumbs, left outer→inner, then right inner→outer:
- *   Esc, Space/Nav, Tab/Tmux, (missing) | (missing), Enter/Sym, Backspace/Num, Del/Fun
+ *   Esc/Sym, Space/Nav, Tab/Tmux, (missing) | (missing), Enter/Sym, Backspace, Del/Fun
  *
  * Tradeoffs against the Sofle (64 keys, encoder, 5-way hat, 5 thumbs a side):
- *   - Hat column (arrows on Base/Tap, mouse move on Mouse/Eye*, hat click):
- *     dropped. Arrows are on Nav (hold Space); mouse movement is on Mouse.
- *   - Encoder (click = mute, rotate = volume, scroll on Mouse): dropped.
- *     Volume is on Media's right home row; Media's right thumbs are
- *     Stop / Play-Pause / Mute (from the old Lily58 keymap).
- *   - Two spare (&none) left outer thumbs: dropped. Esc, Space/Nav and
- *     Tab/Tmux keep their Sofle order on the three fitted left thumbs.
- *   - Eyelash 1 / Eyelash 2 thumbs and Sofle layers 12–13 (vendor F-keys, RGB,
- *     mouse clicks, BT, reset): dropped; this board has no thumb for them
- *     and no RGB. F-keys are on Fun, BT/output on Media, bootloader on
- *     Fun/Num/Mouse/Media.
- *   - Mouse clicks came from the Eyelash layers on the Sofle. Here Mouse's
- *     right thumbs are Button 2 / Button 1 / Button 3 (from the old Lily58
- *     keymap) so the mouse layer is usable without them.
- *   - No sensor-bindings on any layer (no encoder enabled on this build).
+ *   - Hat column, encoder, and Eyelash layers (9–10): dropped; media, BT,
+ *     output toggle, and studio unlock live on FUN (hold Delete).
+ *   - Two outer left thumbs (including Sofle's dedicated LAlt on th-l4):
+ *     not fitted on Silakka54.
  *
  * TMUX layer (hold Tab): every action is the Ctrl-b prefix plus a key —
  * H/J/K/L panes (prefix+arrows), Y split right, I new tab, B zoom, N/M next/previous tab.
  * Hold home-row D while on TMUX, or hold D then Tab, for TMUX_S
  * (Y split down, I close pane). Base D+Tab tap remains Shift+Tab.
- *
- * Clipboard macros send Ctrl.
  */
 
 #include <behaviors.dtsi>
@@ -51,14 +38,11 @@
 #define U_TAP    1
 #define U_BUTTON 2
 #define U_NAV    3
-#define U_MOUSE  4
-#define U_MEDIA  5
-#define U_NUM    6
-#define U_SYM    7
-#define U_FUN    8
-#define U_WM     9
-#define U_TMUX   10
-#define U_TMUX_S 11
+#define U_SYM    4
+#define U_FUN    5
+#define U_WM     6
+#define U_TMUX   7
+#define U_TMUX_S 8
 
 /* ── Mouse defaults ────────────────────────────────────────────── */
 #define ZMK_POINTING_DEFAULT_MOVE_VAL 1250
@@ -70,19 +54,6 @@
 #define U_CPY &kp LC(C)
 #define U_CUT &kp LC(X)
 #define U_UND &kp LC(Z)
-
-/* ── Mouse key aliases ─────────────────────────────────────────── */
-#define U_BTN1 &mkp MB1
-#define U_BTN2 &mkp MB2
-#define U_BTN3 &mkp MB3
-#define U_MS_D &mmv MOVE_DOWN
-#define U_MS_L &mmv MOVE_LEFT
-#define U_MS_R &mmv MOVE_RIGHT
-#define U_MS_U &mmv MOVE_UP
-#define U_WH_D &msc SCRL_DOWN
-#define U_WH_L &msc SCRL_LEFT
-#define U_WH_R &msc SCRL_RIGHT
-#define U_WH_U &msc SCRL_UP
 
 /* ── Mouse movement tuning ─────────────────────────────────────── */
 &mmv {
@@ -231,13 +202,23 @@
             bindings = <&kp>, <&kp>;
         };
 
-        /* Hold = momentary layer, tap = key. */
+        /* Hold = momentary layer, tap = key (thumbs). */
         u_lt: u_lt {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
             tapping-term-ms = <250>;
             require-prior-idle-ms = <120>;
             flavor = "tap-preferred";
+            bindings = <&mo>, <&kp>;
+        };
+
+        /* Home-row layer-tap (WM on S/L). Balanced like u_mt for instant chord response. */
+        u_lt_hr: u_lt_hr {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            tapping-term-ms = <250>;
+            require-prior-idle-ms = <120>;
+            flavor = "balanced";
             bindings = <&mo>, <&kp>;
         };
 
@@ -312,66 +293,12 @@
             mods = <(MOD_LALT|MOD_RALT)>;
         };
 
-        /* Double-tap guards: require a second tap to lock a layer. */
-        u_to_U_BASE: u_to_U_BASE {
-            compatible = "zmk,behavior-tap-dance";
-            #binding-cells = <0>;
-            tapping-term-ms = <200>;
-            bindings = <&none>, <&to U_BASE>;
-        };
+        /* Double-tap guard to enter the Tap layer. */
         u_to_U_TAP: u_to_U_TAP {
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
             tapping-term-ms = <200>;
             bindings = <&none>, <&to U_TAP>;
-        };
-        u_to_U_BUTTON: u_to_U_BUTTON {
-            compatible = "zmk,behavior-tap-dance";
-            #binding-cells = <0>;
-            tapping-term-ms = <200>;
-            bindings = <&none>, <&to U_BUTTON>;
-        };
-        u_to_U_NAV: u_to_U_NAV {
-            compatible = "zmk,behavior-tap-dance";
-            #binding-cells = <0>;
-            tapping-term-ms = <200>;
-            bindings = <&none>, <&to U_NAV>;
-        };
-        u_to_U_MOUSE: u_to_U_MOUSE {
-            compatible = "zmk,behavior-tap-dance";
-            #binding-cells = <0>;
-            tapping-term-ms = <200>;
-            bindings = <&none>, <&to U_MOUSE>;
-        };
-        u_to_U_MEDIA: u_to_U_MEDIA {
-            compatible = "zmk,behavior-tap-dance";
-            #binding-cells = <0>;
-            tapping-term-ms = <200>;
-            bindings = <&none>, <&to U_MEDIA>;
-        };
-        u_to_U_NUM: u_to_U_NUM {
-            compatible = "zmk,behavior-tap-dance";
-            #binding-cells = <0>;
-            tapping-term-ms = <200>;
-            bindings = <&none>, <&to U_NUM>;
-        };
-        u_to_U_SYM: u_to_U_SYM {
-            compatible = "zmk,behavior-tap-dance";
-            #binding-cells = <0>;
-            tapping-term-ms = <200>;
-            bindings = <&none>, <&to U_SYM>;
-        };
-        u_to_U_FUN: u_to_U_FUN {
-            compatible = "zmk,behavior-tap-dance";
-            #binding-cells = <0>;
-            tapping-term-ms = <200>;
-            bindings = <&none>, <&to U_FUN>;
-        };
-        u_to_U_WM: u_to_U_WM {
-            compatible = "zmk,behavior-tap-dance";
-            #binding-cells = <0>;
-            tapping-term-ms = <200>;
-            bindings = <&none>, <&to U_WM>;
         };
 
         /* Esc tap, double-tap leaves the Tap layer. */
@@ -388,15 +315,15 @@
     keymap {
         compatible = "zmk,keymap";
 
-        /* 0: BASE — QWERTY, GASC on the home row. */
+        /* 0: BASE — QWERTY, GASC home-row mods (S/L hold WM). */
         BASE {
             display-name = "Base";
             bindings = <
-&kp GRAVE &kp N1 &kp N2 &kp N3 &kp N4 &kp N5  &kp N6 &kp N7 &kp N8 &kp N9 &kp N0 &kp MINUS
-&kp TAB &kp Q &kp W &kp E &kp R &kp T  &kp Y &kp U &kp I &kp O &kp P &kp EQUAL
-&kp LSHFT &u_mt LGUI A &u_mt LALT S &u_mt LSHFT D &u_mt LCTRL F &kp G  &kp H &u_mt RCTRL J &u_mt RSHFT K &u_mt RALT L &u_mt RGUI SEMI &kp SQT
-&kp LCTRL &kp Z &kp X &kp COMMA &kp C &kp V  &none &none  &kp B &kp N &kp M &kp DOT &u_lt U_BUTTON SLASH &kp BSLH
-&kp ESC &u_lt U_NAV SPACE &u_tmux_tab  &none &none  &u_lt U_SYM RET &u_lt U_NUM BSPC &u_lt U_FUN DEL
+&kp GRAVE       &kp N1            &kp N2          &kp N3        &kp N4        &kp N5           &kp N6   &kp N7          &kp N8        &kp N9          &kp N0          &kp MINUS
+&kp TAB         &kp Q             &kp W           &kp E         &kp R         &kp T            &kp Y    &kp U           &kp I         &kp O           &kp P           &kp EQUAL
+&kp LSHFT       &u_mt LGUI A      &u_lt_hr U_WM S &u_mt LSHFT D &u_mt LCTRL F &kp G            &kp H    &u_mt RCTRL J   &u_mt RSHFT K &u_lt_hr U_WM L &u_mt RGUI SEMI &kp SQT
+&kp LCTRL       &kp Z             &kp X           &kp COMMA     &kp C         &kp V            &none    &none            &kp B         &kp N           &kp M           &kp DOT   &u_lt U_BUTTON SLASH &kp BSLH
+&u_lt U_SYM ESC &u_lt U_NAV SPACE &u_tmux_tab      &none         &none          &u_lt U_SYM RET &kp BSPC &u_lt U_FUN DEL
             >;
         };
 
@@ -404,11 +331,11 @@
         TAP {
             display-name = "Tap";
             bindings = <
-&kp GRAVE &kp N1 &kp N2 &kp N3 &kp N4 &kp N5  &kp N6 &kp N7 &kp N8 &kp N9 &kp N0 &kp MINUS
-&kp TAB &kp Q &kp W &kp E &kp R &kp T  &kp Y &kp U &kp I &kp O &kp P &kp EQUAL
-&kp LSHFT &kp A &kp S &kp D &kp F &kp G  &kp H &kp J &kp K &kp L &kp SEMI &kp SQT
-&kp LCTRL &kp Z &kp X &kp COMMA &kp C &kp V  &none &none  &kp B &kp N &kp M &kp DOT &kp SLASH &kp BSLH
-&u_esc_to_base &kp SPACE &kp TAB  &none &none  &kp RET &kp BSPC &kp DEL
+&kp GRAVE      &kp N1    &kp N2  &kp N3    &kp N4 &kp N5   &kp N6   &kp N7  &kp N8 &kp N9 &kp N0   &kp MINUS
+&kp TAB        &kp Q     &kp W   &kp E     &kp R  &kp T    &kp Y    &kp U   &kp I  &kp O  &kp P    &kp EQUAL
+&kp LSHFT      &kp A     &kp S   &kp D     &kp F  &kp G    &kp H    &kp J   &kp K  &kp L  &kp SEMI &kp SQT
+&kp LCTRL      &kp Z     &kp X   &kp COMMA &kp C  &kp V    &none    &none    &kp B  &kp N  &kp M    &kp DOT   &kp SLASH &kp BSLH
+&u_esc_to_base &kp SPACE &kp TAB  &none     &none   &kp RET &kp BSPC &kp DEL
             >;
         };
 
@@ -416,11 +343,11 @@
         BUTTON {
             display-name = "Button";
             bindings = <
-&none &none &none &none &none &none  &none &none &none &none &none &none
-&none U_UND U_CUT U_CPY U_PST U_RDO  U_RDO U_PST U_CPY U_CUT U_UND &none
-&none &kp LGUI &kp LALT &kp LSHFT &kp LCTRL &none  &none &kp RCTRL &kp RSHFT &kp RALT &kp RGUI &none
-&none U_UND U_CUT U_CPY U_PST U_RDO  &none &none  U_RDO U_PST U_CPY U_CUT U_UND &none
-&trans &trans &trans  &none &none  &trans &trans &trans
+&none  &none    &none    &none     &none     &none   &none  &none     &none     &none    &none    &none
+&none  U_UND    U_CUT    U_CPY     U_PST     U_RDO   U_RDO  U_PST     U_CPY     U_CUT    U_UND    &none
+&none  &kp LGUI &kp LALT &kp LSHFT &kp LCTRL &none   &none  &kp RCTRL &kp RSHFT &kp RALT &kp RGUI &none
+&none  U_UND    U_CUT    U_CPY     U_PST     U_RDO   &none  &none      U_RDO     U_PST    U_CPY    U_CUT U_UND &none
+&trans &trans   &trans    &none     &none      &trans &trans &trans
             >;
         };
 
@@ -428,110 +355,74 @@
         NAV {
             display-name = "Nav";
             bindings = <
-&trans &trans &trans &trans &trans &trans  &u_to_U_TAP &u_caps_word &none &none &none &none
-&trans &trans &trans &trans &trans &trans  &none &kp LBKT &kp RBKT &none &none &trans
-&trans &trans &trans &trans &trans &trans  &kp LEFT &u_down_pg &u_up_pg &kp RIGHT &none &none
-&trans &trans &trans &trans &trans &trans  &none &none  &kp HOME &kp PG_DN &kp PG_UP &kp END &trans &trans
-&trans &trans &trans  &none &none  &trans &trans &trans
+&trans &trans &trans &trans &trans &trans  &u_to_U_TAP &u_caps_word &none    &none     &none     &none
+&trans &trans &trans &trans &trans &trans  &none       &kp LBKT     &kp RBKT &none     &none     &trans
+&trans &trans &trans &trans &trans &trans  &kp LEFT    &u_down_pg   &u_up_pg &kp RIGHT &none     &none
+&trans &trans &trans &trans &trans &trans  &none       &none         &kp HOME &kp PG_DN &kp PG_UP &kp END &trans &trans
+&trans &trans &trans  &none  &none   &trans &trans      &trans
             >;
         };
 
-        /* 4: MOUSE — right thumbs are mouse buttons here (Sofle: Eyelash layers). */
-        MOUSE {
-            display-name = "Mouse";
-            bindings = <
-&none &none &none &none &none &none  &none &none &none &none &none &none
-&none &bootloader &u_to_U_TAP &none &u_to_U_BASE &none  U_RDO U_PST U_CPY U_CUT U_UND &none
-&none &kp LGUI &kp LALT &kp LSHFT &kp LCTRL &none  &none U_MS_L U_MS_D U_MS_U U_MS_R &none
-&none &none &kp RALT &u_to_U_SYM &u_to_U_MOUSE &none  &none &none  &none U_WH_L U_WH_D U_WH_U U_WH_R &none
-&trans &trans &trans  &none &none  U_BTN2 U_BTN1 U_BTN3
-            >;
-        };
-
-        /* 5: MEDIA — Bluetooth, output, studio unlock. Right thumbs replace the encoder. */
-        MEDIA {
-            display-name = "Media";
-            bindings = <
-&none &studio_unlock &none &none &none &none  &none &none &none &none &none &none
-&none &bootloader &u_to_U_TAP &none &u_to_U_BASE &none  &none &none &none &none &none &none
-&none &kp LGUI &kp LALT &kp LSHFT &kp LCTRL &none  &none &kp C_PREV &kp C_VOL_DN &kp C_VOL_UP &kp C_NEXT &none
-&none &none &kp RALT &u_to_U_FUN &u_to_U_MEDIA &none  &none &none  &u_out_tog &u_bt_sel_0 &u_bt_sel_1 &u_bt_sel_2 &u_bt_sel_3 &none
-&trans &trans &trans  &none &none  &kp C_STOP &kp C_PP &kp C_MUTE
-            >;
-        };
-
-        /* 6: NUM */
-        NUM {
-            display-name = "Num";
-            bindings = <
-&none &none &none &none &none &none  &none &none &none &none &none &none
-&none &kp LBKT &kp N7 &kp N8 &kp N9 &kp RBKT  &none &u_to_U_BASE &none &u_to_U_TAP &bootloader &none
-&none &kp SEMI &kp N4 &kp N5 &kp N6 &kp EQUAL  &none &kp RCTRL &kp RSHFT &kp RALT &kp RGUI &none
-&none &kp GRAVE &kp N1 &kp N2 &kp N3 &kp BSLH  &none &none  &none &u_to_U_NUM &u_to_U_NAV &kp RALT &none &none
-&trans &trans &trans  &none &none  &trans &trans &trans
-            >;
-        };
-
-        /* 7: SYM — bilateral 3x5 freeze (hold Enter) */
+        /* 4: SYM — minimal 12-key coding layer (hold Esc or Enter). []/{} stay on NAV. */
         SYM {
             display-name = "Sym";
             bindings = <
-&none &none &none &none &none &none  &trans &trans &trans &trans &trans &trans
-&trans &kp GRAVE &kp TILDE &kp HASH &kp AMPS &kp PIPE  &kp SLASH &kp LBRC &kp RBRC &kp LBKT &kp RBKT &trans
-&trans &kp EXCL &kp UNDER &kp COLON &kp EQUAL &kp DLLR  &kp CARET &kp LPAR &kp RPAR &kp UNDER &kp SEMI &trans
-&trans &kp PRCNT &kp QMARK &kp ASTRK &kp PLUS &kp BSLH  &none &none  &kp LT &kp MINUS &kp GT &kp DQT &kp AT &trans
-&trans &trans &trans  &none &none  &trans &trans &trans
+&none  &none  &none    &none     &none    &none   &trans    &trans   &trans   &trans    &trans &trans
+&trans &trans &kp HASH &kp PRCNT &kp AMPS &trans  &trans    &kp LT   &kp GT   &kp PIPE  &trans &trans
+&trans &trans &kp EXCL &kp EQUAL &kp PLUS &trans  &kp MINUS &kp LPAR &kp RPAR &kp UNDER &trans &trans
+&trans &trans &trans   &trans    &trans   &trans  &none     &none     &trans   &trans    &trans &trans &trans &trans
+&trans &trans &trans    &none     &none     &trans &trans    &trans
             >;
         };
 
-        /* 8: FUN — held on Delete. */
+        /* 5: FUN — F-keys on left; media, Bluetooth, output, and studio unlock on right. Hold Delete. */
         FUN {
             display-name = "Fun";
             bindings = <
-&bootloader &none &none &none &none &none  &none &none &none &none &none &none
-&none &kp F12 &kp F7 &kp F8 &kp F9 &kp PSCRN  &none &u_to_U_BASE &none &u_to_U_TAP &bootloader &none
-&none &kp F11 &kp F4 &kp F5 &kp F6 &kp SLCK  &none &kp RCTRL &kp RSHFT &kp RALT &kp RGUI &none
-&none &kp F10 &kp F1 &kp F2 &kp F3 &kp PAUSE_BREAK  &none &none  &none &u_to_U_FUN &u_to_U_MEDIA &kp RALT &none &none
-&trans &trans &trans  &none &none  &trans &trans &trans
+&bootloader &studio_unlock &none  &none  &none  &none            &none    &none      &none        &none        &none       &none
+&none       &kp F12        &kp F7 &kp F8 &kp F9 &kp PSCRN        &kp C_PP &kp C_PREV &kp C_VOL_DN &kp C_VOL_UP &kp C_NEXT  &kp C_MUTE
+&none       &kp F11        &kp F4 &kp F5 &kp F6 &kp SLCK         &none    &kp RCTRL  &kp RSHFT    &kp RALT     &kp RGUI    &none
+&none       &kp F10        &kp F1 &kp F2 &kp F3 &kp PAUSE_BREAK  &none    &none       &u_out_tog   &u_bt_sel_0  &u_bt_sel_1 &u_bt_sel_2 &u_bt_sel_3 &none
+&trans      &trans         &trans  &none  &none   &trans          &trans   &trans
             >;
         };
 
-        /* 9: WM — AeroSpace. No key opens this layer yet. */
+        /* 6: WM — Paneru (Ctrl+Alt). Hold S or L; hold D or outer Shift for Shift combos. */
         WM {
             display-name = "WM";
             bindings = <
-&none &none &none &none &none &none  &none &none &none &none &none &none
-&none &kp LA(LBKT) &kp LA(N7) &kp LA(N8) &kp LA(N9) &kp LA(RBKT)  &none &kp LA(DOT) &kp LA(N0) &kp LA(MINUS) &none &none
-&none &kp LA(SEMI) &kp LA(N4) &kp LA(N5) &kp LA(N6) &kp LA(EQUAL)  &none &kp LA(H) &kp LA(J) &kp LA(K) &kp LA(L) &none
-&none &kp LA(GRAVE) &kp LA(N1) &kp LA(N2) &kp LA(N3) &kp LA(BSLH)  &none &none  &none &kp LA(ESC) &u_to_U_NAV &kp RALT &none &none
-&trans &trans &trans  &none &none  &trans &trans &trans
+&none     &kp LC(LA(N1)) &kp LC(LA(N2)) &kp LC(LA(N3)) &kp LC(LA(N4)) &kp LC(LA(N5))  &kp LC(LA(N6)) &kp LC(LA(N7)) &kp LC(LA(N8)) &kp LC(LA(N9)) &kp LC(LA(N0))   &none
+&none     &none          &none          &none          &none          &none           &kp LC(LA(Y))  &kp LC(LA(U))  &kp LC(LA(I))  &none          &none            &none
+&kp LSHFT &none          &none          &kp LSHFT      &none          &none           &kp LC(LA(H))  &kp LC(LA(J))  &kp LC(LA(K))  &kp LC(LA(L))  &kp LC(LA(SEMI)) &none
+&none     &none          &none          &none          &none          &none           &none          &none           &kp LC(LA(B))  &none          &kp LC(LA(M))    &kp LC(LA(DOT)) &none &none
+&trans    &trans         &trans          &none          &none           &trans         &trans         &trans
             >;
         };
 
-        /* 10: TMUX — tmux actions, each Ctrl-b prefix + key. Hold Tab. Left hand
+        /* 7: TMUX — tmux actions, each Ctrl-b prefix + key. Hold Tab. Left hand
            falls through, so typing continues. H/J/K/L send prefix+arrows for pane
            focus, Y splits right, I opens a tab, B zooms, N/M go to next/previous tab.
            Hold home-row D for TMUX_S; D then hold Tab also enters TMUX_S. Everything else is none. */
         TMUX {
             display-name = "Tmux";
             bindings = <
-&trans &trans &trans &trans &trans &trans  &none &none &none &none &none &none
-&trans &trans &trans &trans &trans &trans  &tm_split_right &none &tm_new_tab &none &none &none
-&trans &trans &trans &mo U_TMUX_S &trans &trans  &tm_pane_left &tm_pane_down &tm_pane_up &tm_pane_right &none &none
-&trans &trans &trans &trans &trans &trans  &none &none  &tm_zoom &tm_tab_next &tm_tab_prev &none &none &none
-&trans &trans &trans  &none &none  &trans &trans &trans
+&trans &trans &trans &trans       &trans &trans  &none           &none         &none       &none          &none        &none
+&trans &trans &trans &trans       &trans &trans  &tm_split_right &none         &tm_new_tab &none          &none        &none
+&trans &trans &trans &mo U_TMUX_S &trans &trans  &tm_pane_left   &tm_pane_down &tm_pane_up &tm_pane_right &none        &none
+&trans &trans &trans &trans       &trans &trans  &none           &none          &tm_zoom    &tm_tab_next   &tm_tab_prev &none &none &none
+&trans &trans &trans  &none        &none   &trans &trans          &trans
             >;
         };
 
-        /* 11: TMUX_S — from TMUX via home-row D, or D-then-Tab hold; Y split down, I close pane. */
+        /* 8: TMUX_S — from TMUX via home-row D, or D-then-Tab hold; Y split down, I close pane. */
         TMUX_S {
             display-name = "TmuxS";
             bindings = <
-&trans &trans &trans &trans &trans &trans  &none &none &none &none &none &none
-&trans &trans &trans &trans &trans &trans  &tm_split_down &none &tm_close_pane &none &none &none
-&trans &trans &trans &none &trans &trans  &trans &trans &trans &trans &none &none
-&trans &trans &trans &trans &trans &trans  &none &none  &trans &trans &trans &none &none &none
-&trans &trans &trans  &none &none  &trans &trans &trans
+&trans &trans &trans &trans &trans &trans  &none          &none  &none          &none  &none  &none
+&trans &trans &trans &trans &trans &trans  &tm_split_down &none  &tm_close_pane &none  &none  &none
+&trans &trans &trans &none  &trans &trans  &trans         &trans &trans         &trans &none  &none
+&trans &trans &trans &trans &trans &trans  &none          &none   &trans         &trans &trans &none &none &none
+&trans &trans &trans  &none  &none   &trans &trans         &trans
             >;
         };
     };
