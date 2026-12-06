@@ -35,14 +35,14 @@ layers:
   BASE:
     index: 0
     display_name: Base
-    comments: ["BASE — QWERTY, GASC home-row mods (S/L hold WM; LALT on th-l4)."]
+    comments: ["BASE — QWERTY, GASC home-row mods (S holds WM; L stays RALT; th-l4 unused for Silakka54 parity)."]
     sensor: ["inc_dec_kp(C_VOL_UP,C_VOL_DN)"]
     rows:
       num:   {L: [GRAVE,  N1,           N2,            N3,            N4,              N5              ],  mid: [UP   ],  R: [N6,            N7,            N8,            N9,            N0,                 MINUS]}
       upper: {L: [TAB,    Q,            W,             E,             R,               T               ],  mid: [DOWN ],  R: ["Y",           U,             I,             O,             P,                  EQUAL]}
-      home:  {L: [LSHFT,  "mt(LGUI,A)", "lt_hr(WM,S)", "mt(LSHFT,D)", "mt(LCTRL,F)",   G               ],  mid: [LEFT ],  R: [H,             "mt(RCTRL,J)", "mt(RSHFT,K)", "lt_hr(WM,L)", "mt(RGUI,SEMI)",    SQT]}
+      home:  {L: [LSHFT,  "mt(LGUI,A)", "lt_hr(WM,S)", "mt(LSHFT,D)", "mt(LCTRL,F)",   G               ],  mid: [LEFT ],  R: [H,             "mt(RCTRL,J)", "mt(RSHFT,K)", "mt(RALT,L)",  "mt(RGUI,SEMI)",    SQT]}
       lower: {L: [LCTRL,  Z,            X,             COMMA,         C,               V               ],  mid: [RIGHT],  R: [B,             "N",           M,             DOT,           "lt(BUTTON,SLASH)", BSLH]}
-      thumb: {L: [C_MUTE, none,         LALT,          "lt(SYM,ESC)", "lt(NAV,SPACE)", morph:u_tmux_tab],  mid: [none ],  R: ["lt(SYM,RET)", BSPC,          "lt(FUN,DEL)", mo(EYE1),      mo(EYE2)]}
+      thumb: {L: [C_MUTE, none,         none,          "lt(SYM,ESC)", "lt(NAV,SPACE)", morph:u_tmux_tab],  mid: [none ],  R: ["lt(SYM,RET)", BSPC,          "lt(FUN,DEL)", mo(EYE1),      mo(EYE2)]}
   TAP:
     index: 1
     display_name: Tap
@@ -53,7 +53,7 @@ layers:
       upper: {L: [TAB,    Q,    W,    E,                   R,     T  ],  mid: [DOWN ],  R: ["Y", U,    I,   O,    P,     EQUAL]}
       home:  {L: [LSHFT,  A,    S,    D,                   F,     G  ],  mid: [LEFT ],  R: [H,   J,    K,   L,    SEMI,  SQT]}
       lower: {L: [LCTRL,  Z,    X,    COMMA,               C,     V  ],  mid: [RIGHT],  R: [B,   "N",  M,   DOT,  SLASH, BSLH]}
-      thumb: {L: [C_MUTE, none, LALT, dance:u_esc_to_base, SPACE, TAB],  mid: [none ],  R: [RET, BSPC, DEL, none, none]}
+      thumb: {L: [C_MUTE, none, none, dance:u_esc_to_base, SPACE, TAB],  mid: [none ],  R: [RET, BSPC, DEL, none, none]}
   BUTTON:
     index: 2
     display_name: Button
@@ -68,12 +68,12 @@ layers:
   NAV:
     index: 3
     display_name: Nav
-    comments: ["NAV — hold Space."]
+    comments: ["NAV — hold Space. Left home row is direct GASC (zero hold-tap delay; S sends LALT)."]
     sensor: ["inc_dec_kp(C_VOL_UP,C_VOL_DN)"]
     rows:
       num:   {L: [trans, trans, trans, trans, trans, trans],  mid: [trans],  R: [dance:u_to_U_TAP, morph:u_caps_word, none,          none,  none,  none]}
       upper: {L: [trans, trans, trans, trans, trans, trans],  mid: [trans],  R: [none,             LBKT,              RBKT,          none,  none,  trans]}
-      home:  {L: [trans, trans, trans, trans, trans, trans],  mid: [trans],  R: [LEFT,             morph:u_down_pg,   morph:u_up_pg, RIGHT, none,  none]}
+      home:  {L: [trans, LGUI,  LALT,  LSHFT, LCTRL, trans],  mid: [trans],  R: [LEFT,             morph:u_down_pg,   morph:u_up_pg, RIGHT, none,  none]}
       lower: {L: [trans, trans, trans, trans, trans, trans],  mid: [trans],  R: [HOME,             PG_DN,             PG_UP,         END,   trans, trans]}
       thumb: {L: [trans, trans, trans, trans, trans, trans],  mid: [trans],  R: [trans,            trans,             trans,         trans, trans]}
   SYM:
@@ -101,14 +101,14 @@ layers:
   WM:
     index: 6
     display_name: WM
-    comments: ["WM — Paneru (Ctrl+Alt). Hold S or L; hold D or outer Shift for Shift combos."]
+    comments: ["WM — Paneru (Ctrl+Alt). Hold S; hold D/outer Shift for Shift combos; hold F for pure Alt (ALT layer)."]
     sensor: ["inc_dec_kp(C_VOL_UP,C_VOL_DN)"]
     rows:
-      num:   {L: [none,  LC(LA(N1)), LC(LA(N2)), LC(LA(N3)), LC(LA(N4)), LC(LA(N5))],  mid: [trans],  R: [LC(LA(N6)), LC(LA(N7)), LC(LA(N8)), LC(LA(N9)), LC(LA(N0)),   none]}
-      upper: {L: [none,  none,       none,       none,       none,       none      ],  mid: [trans],  R: [LC(LA(Y)),  LC(LA(U)),  LC(LA(I)),  none,       none,         none]}
-      home:  {L: [LSHFT, none,       none,       LSHFT,      none,       none      ],  mid: [trans],  R: [LC(LA(H)),  LC(LA(J)),  LC(LA(K)),  LC(LA(L)),  LC(LA(SEMI)), none]}
-      lower: {L: [none,  none,       none,       none,       none,       none      ],  mid: [trans],  R: [LC(LA(B)),  none,       LC(LA(M)),  LC(LA(DOT)),none,         none]}
-      thumb: {L: [trans, trans,      trans,      trans,      trans,      trans     ],  mid: [trans],  R: [trans,      trans,      trans,      trans,      trans]}
+      num:   {L: [none,  LC(LA(N1)), LC(LA(N2)), LC(LA(N3)), LC(LA(N4)),        LC(LA(N5))],  mid: [trans],  R: [LC(LA(N6)), LC(LA(N7)), LC(LA(N8)), LC(LA(N9)), LC(LA(N0)),   none]}
+      upper: {L: [none,  none,       none,       none,       none,              none      ],  mid: [trans],  R: [LC(LA(Y)),  LC(LA(U)),  LC(LA(I)),  none,       none,         none]}
+      home:  {L: [LSHFT, none,       none,       LSHFT,      macro:u_alt_layer, none      ],  mid: [trans],  R: [LC(LA(H)),  LC(LA(J)),  LC(LA(K)),  LC(LA(L)),  LC(LA(SEMI)), none]}
+      lower: {L: [none,  none,       none,       none,       none,              none      ],  mid: [trans],  R: [LC(LA(B)),  none,       LC(LA(M)),  LC(LA(DOT)),none,         none]}
+      thumb: {L: [trans, trans,      trans,      trans,      trans,             trans     ],  mid: [trans],  R: [trans,      trans,      trans,      trans,      trans]}
   TMUX:
     index: 7
     display_name: Tmux
@@ -136,8 +136,19 @@ layers:
       home:  {L: [trans, trans, trans, none,  trans, trans],  mid: [trans],  R: [trans,               trans, trans,               trans, none,  none]}
       lower: {L: [trans, trans, trans, trans, trans, trans],  mid: [trans],  R: [trans,               trans, trans,               none,  none,  none]}
       thumb: {L: [trans, trans, trans, trans, trans, trans],  mid: [trans],  R: [trans,               trans, trans,               trans, trans]}
-  EYE1:
+  ALT:
     index: 9
+    display_name: Alt
+    comments: ["ALT — pure LALT overlay from WM via S+F (plain right-hand keys + thumbs; A=LGUI, D=LSHFT)."]
+    sensor: ["inc_dec_kp(C_VOL_UP,C_VOL_DN)"]
+    rows:
+      num:   {L: [GRAVE,  N1,    N2,    N3,    N4,    N5   ],  mid: [UP   ],  R: [N6,  N7,   N8,  N9,   N0,    MINUS]}
+      upper: {L: [TAB,    Q,     W,     E,     R,     T    ],  mid: [DOWN ],  R: ["Y", U,    I,   O,    P,     EQUAL]}
+      home:  {L: [LSHFT,  LGUI,  trans, LSHFT, trans, G    ],  mid: [LEFT ],  R: [H,   J,    K,   L,    SEMI,  SQT]}
+      lower: {L: [LCTRL,  Z,     X,     COMMA, C,     V    ],  mid: [RIGHT],  R: [B,   "N",  M,   DOT,  SLASH, BSLH]}
+      thumb: {L: [C_MUTE, none,  none,  ESC,   SPACE, TAB  ],  mid: [none ],  R: [RET, BSPC, DEL, none, none]}
+  EYE1:
+    index: 10
     display_name: Eye1
     comments: ["stock Eyelash lower layer. Outer right thumb."]
     sensor: ["inc_dec_kp(C_VOL_UP,C_VOL_DN)"]
@@ -148,7 +159,7 @@ layers:
       lower: {L: [trans,  rgb_ug(RGB_OFF), rgb_ug(RGB_ON), rgb_ug(RGB_EFF), rgb_ug(RGB_EFR), rgb_ug(RGB_SPI)],  mid: [mmv(MOVE_RIGHT)],  R: [rgb_ug(RGB_BRI), rgb_ug(RGB_BRD), INSERT, F11,   F12,          trans]}
       thumb: {L: [C_MUTE, trans,           trans,          trans,           trans,           trans          ],  mid: [mkp(LCLK)      ],  R: [trans,           trans,           trans,  trans, trans]}
   EYE2:
-    index: 10
+    index: 11
     display_name: Eye2
     comments: ["stock Eyelash adjust layer. Outermost right thumb."]
     sensor: ["inc_dec_kp(C_VOL_UP,C_VOL_DN)"]
@@ -163,23 +174,25 @@ macros: common
 hold_taps: common
 mod_morphs: common
 tap_dances: common
-zero_arg_behaviors: [caps_word, bootloader, studio_unlock, sys_reset, soft_off]
+zero_arg_behaviors: [caps_word, bootloader, studio_unlock, sys_reset, soft_off, macro_press, macro_pause_for_release, macro_release]
 raw:
   header: |-
     /*
-     * Eyelash Sofle — QWERTY, GASC home-row mods (S/L hold WM; LALT on th-l4).
+     * Eyelash Sofle — QWERTY, GASC home-row mods (S holds WM; L stays RALT).
      *
      * 64 matrix positions:
      *   Rows 0–3: 6 left + hat + 6 right = 13
      *   Row 4:    encoder, 5 left thumbs, hat click, 5 right thumbs = 12
      *
      * Thumbs, left outer→inner, then right inner→outer:
-     *   spare, LAlt, Esc/Sym, Space/Nav, Tab/Tmux
+     *   spare, spare, Esc/Sym, Space/Nav, Tab/Tmux
      *   Enter/Sym, Backspace, Del/Fun, Eyelash 1, Eyelash 2
      *
-     * WM layer (hold S or L): Paneru Ctrl+Alt shortcuts on physical right-hand
+     * WM layer (hold S): Paneru Ctrl+Alt shortcuts on physical right-hand
      * positions (H/J/K/L, Y/U/I, B/M/., ;) plus 1–0 on the number row. Hold D
      * or outer Shift on WM for Shift combos (swap, grow, unstack, close).
+     * Hold F while on WM (S+F) for pure LALT + plain right-hand keys (ALT layer).
+     * Right home-row L stays native RALT (use L+J+1..5 for Paneru workspaces 1–5).
      *
      * SYM layer (hold Esc or Enter): minimal 12-key coding symbols; []/{} stay on NAV.
      *
