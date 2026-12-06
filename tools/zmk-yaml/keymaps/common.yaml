@@ -96,6 +96,11 @@ macros:
     wait_ms: 0
     tap_ms: 0
     bindings: [macro_press, mo(ALT), LALT, macro_pause_for_release, macro_release, LALT, mo(ALT)]
+  u_nav_alt:
+    comments: ["Hold NAV layer + LALT together (triggered via S+Space on WM for order-independent Alt+Nav)."]
+    wait_ms: 0
+    tap_ms: 0
+    bindings: [macro_press, mo(NAV), LALT, macro_pause_for_release, macro_release, LALT, mo(NAV)]
 
 hold_taps:
   mt:

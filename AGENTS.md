@@ -59,10 +59,10 @@ Thumbs, left outer to inner, then right inner to outer:
 | 0 | Base | QWERTY, home-row mods (WM on S, RALT on L), thumb holds above |
 | 1 | Tap | Same letters, no hold-taps. Double-tap Esc returns to Base |
 | 2 | Button | Clipboard and mouse buttons. Hold `/` |
-| 3 | Nav | Arrows (HJKL); `[ ]` on U/I; HOME / PgDn / PgUp / END on B/N/M/.; direct GASC on left home row (`A/S/D/F`); Alt+Down/Up pages. Hold Space |
+| 3 | WM | Paneru `Ctrl+Alt` shortcuts (`LC(LA(...))`) on physical right-hand keys (`H/J/K/L`, `Y/U/I`, `B/M/.`, `;`) + `1–0` on num row; `D`/outer Shift send `LSHFT`; `F` enters `ALT` (`u_alt_layer`); `Space` enters `NAV` + `LALT` (`u_nav_alt`). Hold S |
 | 4 | Sym | Minimal 12-key coding symbols (`! = + # % &` on left, `- ( ) _ < > \|` on right). Hold Esc or Enter |
 | 5 | Fun | F-keys on left; media, Bluetooth, USB/BLE output, bootloader, and `studio_unlock` on right. Hold Delete |
-| 6 | WM | Paneru `Ctrl+Alt` shortcuts (`LC(LA(...))`) on physical right-hand keys (`H/J/K/L`, `Y/U/I`, `B/M/.`, `;`) + `1–0` on num row; `D`/outer Shift send `LSHFT`; `F` enters `ALT` (`u_alt_layer`). Hold S |
+| 6 | Nav | Arrows (HJKL); `[ ]` on U/I; HOME / PgDn / PgUp / END on B/N/M/.; direct GASC on left home row (`A/S/D/F`); Alt+Down/Up pages. Hold Space (or S then Space) |
 | 7 | Tmux | tmux-style pane/tab actions (Ctrl-b prefix). Hold Tab |
 | 8 | TmuxS | Shift-held TMUX actions (split down / close pane). Hold D on TMUX, or D then Tab hold |
 | 9 | Alt | Pure `LALT` overlay (`&u_alt_layer`) with plain right-hand keys + thumbs and `LGUI`/`LSHFT` on `A`/`D`. Hold S then F |

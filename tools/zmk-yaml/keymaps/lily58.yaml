@@ -54,16 +54,16 @@ layers:
       home:  {L: [none,  LGUI,  LALT,  LSHFT, LCTRL, none ],  R: [none,  RCTRL, RSHFT, RALT,  RGUI,  none]}
       lower: {L: [none,  U_UND, U_CUT, U_CPY, U_PST, U_RDO],  mid: [none, none],  R: [U_RDO, U_PST, U_CPY, U_CUT, U_UND, none]}
       thumb: {L: [trans, trans, trans],  mid: [none, none],  R: [trans, trans, trans]}
-  NAV:
+  WM:
     index: 3
-    display_name: Nav
-    comments: ["NAV — hold Space. Left home row is direct GASC (zero hold-tap delay; S sends LALT)."]
+    display_name: WM
+    comments: ["WM — Paneru (Ctrl+Alt). Hold S; D/outer Shift for Shift; F for pure Alt (ALT); Space for Alt+Nav (NAV)."]
     rows:
-      num:   {L: [trans, trans, trans, trans, trans, trans],  R: [dance:u_to_U_TAP, morph:u_caps_word, none,          none,  none,  none]}
-      upper: {L: [trans, trans, trans, trans, trans, trans],  R: [none,             LBKT,              RBKT,          none,  none,  trans]}
-      home:  {L: [trans, LGUI,  LALT,  LSHFT, LCTRL, trans],  R: [LEFT,             morph:u_down_pg,   morph:u_up_pg, RIGHT, none,  none]}
-      lower: {L: [trans, trans, trans, trans, trans, trans],  mid: [none, none],  R: [HOME,             PG_DN,             PG_UP,         END,   trans, trans]}
-      thumb: {L: [trans, trans, trans],  mid: [none, none],  R: [trans,            trans,             trans]}
+      num:   {L: [none,  LC(LA(N1)), LC(LA(N2)), LC(LA(N3)), LC(LA(N4)),        LC(LA(N5))],  R: [LC(LA(N6)), LC(LA(N7)), LC(LA(N8)), LC(LA(N9)), LC(LA(N0)),   none]}
+      upper: {L: [none,  none,       none,       none,       none,              none      ],  R: [LC(LA(Y)),  LC(LA(U)),  LC(LA(I)),  none,       none,         none]}
+      home:  {L: [LSHFT, none,       none,       LSHFT,      macro:u_alt_layer, none      ],  R: [LC(LA(H)),  LC(LA(J)),  LC(LA(K)),  LC(LA(L)),  LC(LA(SEMI)), none]}
+      lower: {L: [none,  none,       none,       none,       none,              none      ],  mid: [none, none],  R: [LC(LA(B)),  none,       LC(LA(M)),  LC(LA(DOT)),none,         none]}
+      thumb: {L: [trans, macro:u_nav_alt, trans],  mid: [none, none],  R: [trans,      trans,      trans]}
   SYM:
     index: 4
     display_name: Sym
@@ -84,16 +84,16 @@ layers:
       home:  {L: [none,       F11,           F4,    F5,   F6,   SLCK       ],  R: [none,            RCTRL,            RSHFT,            RALT,             RGUI,             none]}
       lower: {L: [none,       F10,           F1,    F2,   F3,   PAUSE_BREAK],  mid: [none, none],  R: [morph:u_out_tog, morph:u_bt_sel_0, morph:u_bt_sel_1, morph:u_bt_sel_2, morph:u_bt_sel_3, none]}
       thumb: {L: [trans,      trans,         trans],  mid: [none, none],  R: [trans,           trans,            trans]}
-  WM:
+  NAV:
     index: 6
-    display_name: WM
-    comments: ["WM — Paneru (Ctrl+Alt). Hold S; hold D/outer Shift for Shift combos; hold F for pure Alt (ALT layer)."]
+    display_name: Nav
+    comments: ["NAV — hold Space (or S+Space from WM via u_nav_alt). Left home row is direct GASC."]
     rows:
-      num:   {L: [none,  LC(LA(N1)), LC(LA(N2)), LC(LA(N3)), LC(LA(N4)),        LC(LA(N5))],  R: [LC(LA(N6)), LC(LA(N7)), LC(LA(N8)), LC(LA(N9)), LC(LA(N0)),   none]}
-      upper: {L: [none,  none,       none,       none,       none,              none      ],  R: [LC(LA(Y)),  LC(LA(U)),  LC(LA(I)),  none,       none,         none]}
-      home:  {L: [LSHFT, none,       none,       LSHFT,      macro:u_alt_layer, none      ],  R: [LC(LA(H)),  LC(LA(J)),  LC(LA(K)),  LC(LA(L)),  LC(LA(SEMI)), none]}
-      lower: {L: [none,  none,       none,       none,       none,              none      ],  mid: [none, none],  R: [LC(LA(B)),  none,       LC(LA(M)),  LC(LA(DOT)),none,         none]}
-      thumb: {L: [trans, trans,      trans     ],  mid: [none, none],  R: [trans,      trans,      trans]}
+      num:   {L: [trans, trans, trans, trans, trans, trans],  R: [dance:u_to_U_TAP, morph:u_caps_word, none,          none,  none,  none]}
+      upper: {L: [trans, trans, trans, trans, trans, trans],  R: [none,             LBKT,              RBKT,          none,  none,  trans]}
+      home:  {L: [trans, LGUI,  LALT,  LSHFT, LCTRL, trans],  R: [LEFT,             morph:u_down_pg,   morph:u_up_pg, RIGHT, none,  none]}
+      lower: {L: [trans, trans, trans, trans, trans, trans],  mid: [none, none],  R: [HOME,             PG_DN,             PG_UP,         END,   trans, trans]}
+      thumb: {L: [trans, trans, trans],  mid: [none, none],  R: [trans,            trans,             trans]}
   TMUX:
     index: 7
     display_name: Tmux
